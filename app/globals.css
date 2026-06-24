@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #FAF7F2;
+  --white: #FFFFFF;
+  --card: #FFFFFF;
+  --border: rgba(0,0,0,0.08);
+  --border-mid: rgba(0,0,0,0.14);
+  --ink: #141210;
+  --ink-mid: #4A4540;
+  --ink-muted: rgba(20,18,16,0.45);
+  --saffron: #E8820C;
+  --saffron-mid: #C96D08;
+  --saffron-pale: #FDF0E3;
+  --saffron-light: #F5A84E;
+  --lime: #C8F135;
+  --lime-pale: #F2FBD6;
+  --dark: #141210;
+  --dark-card: #1C1916;
+  --dark-border: rgba(255,255,255,0.08);
+  --dark-muted: rgba(255,255,255,0.45);
+  --red: #C0392B;
+  --red-pale: #FDECEA;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font-family: 'Cabinet Grotesk', sans-serif; -webkit-font-smoothing: antialiased; }
+
+.font-mono { font-family: 'DM Mono', monospace; }
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-thumb { background: rgba(232,130,12,0.3); border-radius: 4px; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scaleIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+.fade-up { animation: fadeUp 0.5s ease forwards; }
+.fade-in { animation: fadeIn 0.3s ease forwards; }
+.scale-in { animation: scaleIn 0.3s ease forwards; }
+.spin { animation: spin 0.8s linear infinite; }
+
+.btn-primary { background: var(--saffron); color: white; border: none; padding: 13px 26px; border-radius: 100px; font-size: 14px; font-weight: 700; font-family: 'Cabinet Grotesk', sans-serif; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px; }
+.btn-primary:hover { background: var(--saffron-mid); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(232,130,12,0.3); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.btn-outline { background: var(--white); color: var(--ink); border: 1.5px solid var(--border-mid); padding: 12px 24px; border-radius: 100px; font-size: 14px; font-weight: 600; font-family: 'Cabinet Grotesk', sans-serif; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px; }
+.btn-outline:hover { border-color: var(--saffron); background: var(--saffron-pale); }
+
+.btn-dark { background: var(--ink); color: white; border: none; padding: 13px 26px; border-radius: 100px; font-size: 14px; font-weight: 700; font-family: 'Cabinet Grotesk', sans-serif; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px; }
+.btn-dark:hover { background: #2A2420; transform: translateY(-1px); }
+
+.input-field { width: 100%; background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px; padding: 12px 16px; color: var(--ink); font-size: 14px; font-family: 'Cabinet Grotesk', sans-serif; outline: none; transition: border-color 0.2s; }
+.input-field:focus { border-color: var(--saffron); }
+
+.card-hover { transition: all 0.2s; }
+.card-hover:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.08); transform: translateY(-2px); }
+
+.section-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--saffron); margin-bottom: 10px; display: block; }
